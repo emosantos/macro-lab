@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macro-lab"
+version = "0.1.0"
+description = "Brazil Macro & Trade Nowcasting Lab: local Spark/Delta lakehouse with a BCB Focus layer"
+requires-python = ">=3.12"
+dependencies = [
+  "requests",
+  "pandas>=2.2,<3.0",
+  "pyarrow",
+  "duckdb",
+  "pyspark==4.2.0",
+  "delta-spark==4.4.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+macro-lab = "macro_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "spark: tests that need a local pyspark + delta-spark runtime",
+]

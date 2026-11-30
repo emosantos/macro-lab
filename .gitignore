@@ -1,0 +1,28 @@
+.venv/
+.venv-airflow/
+.airflow/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+data/
+reports/
+logs/
+build/
+dist/
+
+# personal / tooling files kept out of the public repo
+c.pdf
+sub-agents/
+misc/
+CLAUDE.md
+docs/learning/JOURNAL.md
+
+# local secrets / overrides
+.env
+*.local
+
+# OS noise
+.DS_Store
